@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Ghostr</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    line-height: 1.65;
+    color: #222;
+    background: #fafafa;
+  }
+  h1 { font-size: 2em; margin-bottom: 0; }
+  h2 { margin-top: 2em; color: #111; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+  .meta { color: #666; font-size: 0.9em; margin-bottom: 2em; }
+  .highlight {
+    background: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 4px;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+  th { background: #f0f0f0; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; }
+  ul { padding-left: 24px; }
+  .lang-switch { text-align: right; font-size: 0.9em; margin-bottom: 1em; }
+  .lang-switch a { color: #1976d2; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="lang-switch">
+  <a href="#fr">Français</a> | <a href="#en">English</a>
+</div>
+
+<section id="fr">
+
+<h1>Politique de confidentialité — Ghostr</h1>
+<p class="meta">
+  <strong>Application :</strong> Ghostr — Messagerie chiffrée<br>
+  <strong>Développeur :</strong> [VOTRE PRÉNOM ET NOM]<br>
+  <strong>Contact :</strong> [VOTRE EMAIL DÉDIÉ]<br>
+  <strong>Dernière mise à jour :</strong> 30 avril 2026
+</p>
+
+<div class="highlight">
+  <strong>Résumé.</strong> Ghostr est une application de messagerie conçue selon
+  le principe de minimisation des données. Le développeur n'a aucun accès au
+  contenu de vos conversations, qui sont chiffrées de bout en bout. Aucune
+  donnée personnelle (nom, email, téléphone) n'est collectée pour utiliser
+  l'application. Ghostr ne vend, ne loue, ne partage aucune donnée avec des
+  tiers.
+</div>
+
+<h2>1. Données que Ghostr ne collecte PAS</h2>
+<ul>
+  <li>Votre nom, prénom, adresse email ou numéro de téléphone</li>
+  <li>Votre carnet de contacts</li>
+  <li>Votre position géographique</li>
+  <li>L'historique de vos conversations (stocké uniquement sur votre appareil, chiffré)</li>
+  <li>Le contenu de vos messages texte ou audio</li>
+  <li>Vos métadonnées d'appel (qui vous appelez, quand, durée)</li>
+  <li>Identifiants publicitaires, identifiants matériels (IMEI, MAC, etc.)</li>
+  <li>Données biométriques</li>
+</ul>
+
+<h2>2. Données techniques minimales nécessaires au fonctionnement</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Donnée</th>
+      <th>Finalité</th>
+      <th>Durée</th>
+      <th>Visible par le développeur ?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Identifiant aléatoire d'appareil</td>
+      <td>Identifier votre appareil pour recevoir des messages chiffrés</td>
+      <td>Tant que vous utilisez l'app</td>
+      <td>Non — identifiant pseudonyme aléatoire, sans lien avec votre identité</td>
+    </tr>
+    <tr>
+      <td>Clés cryptographiques publiques</td>
+      <td>Permettre à vos contacts de chiffrer des messages pour vous</td>
+      <td>Renouvelées régulièrement</td>
+      <td>Non — clés publiques par construction</td>
+    </tr>
+    <tr>
+      <td>Token de notification push (FCM)</td>
+      <td>Vous notifier des nouveaux messages</td>
+      <td>Tant que vous utilisez l'app</td>
+      <td>Transmis à Google Firebase comme relais — contenu chiffré</td>
+    </tr>
+    <tr>
+      <td>Messages chiffrés en transit</td>
+      <td>Acheminer vos messages jusqu'au destinataire</td>
+      <td>Supprimés du serveur dès livraison (max 7 jours)</td>
+      <td>Non — chiffrement de bout en bout</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>3. Chiffrement de bout en bout</h2>
+<p>
+  Tous vos messages, appels vocaux et fichiers sont protégés par chiffrement
+  de bout en bout (E2EE) à l'aide de protocoles cryptographiques modernes :
+</p>
+<ul>
+  <li><strong>Triple Ratchet</strong> avec mixage post-quantique (ML-KEM-768)</li>
+  <li><strong>PQXDH</strong> pour l'établissement de session</li>
+  <li><strong>Sealed Sender</strong> avec certificats anonymes</li>
+  <li><strong>Routage OHTTP</strong> pour dissocier votre adresse IP du contenu</li>
+</ul>
+<p>
+  Concrètement : même le développeur ne peut pas lire le contenu de vos
+  conversations, identifier vos contacts, ni reconstituer l'historique de vos
+  communications. Les clés de déchiffrement sont générées exclusivement sur
+  votre appareil et n'en sortent jamais.
+</p>
+
+<h2>4. Stockage local sur votre appareil</h2>
+<p>
+  L'historique de vos conversations, vos contacts Ghostr et vos clés
+  cryptographiques sont stockés <em>uniquement</em> sur votre appareil, dans
+  une base de données chiffrée protégée par une clé dérivée de votre mot de
+  passe via Argon2id.
+</p>
+
+<h2>5. Services tiers</h2>
+<ul>
+  <li>
+    <strong>Google Firebase Cloud Messaging</strong> — notifications push.
+    <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>
+  </li>
+  <li>
+    <strong>Cloudflare</strong> — relais réseau pour le trafic chiffré.
+    <a href="https://www.cloudflare.com/privacypolicy/">cloudflare.com/privacypolicy</a>
+  </li>
+  <li>
+    <strong>Supabase</strong> — stockage temporaire des messages chiffrés.
+    <a href="https://supabase.com/privacy">supabase.com/privacy</a>
+  </li>
+</ul>
+
+<h2>6. Suppression de vos données</h2>
+<p>Vous pouvez à tout moment :</p>
+<ul>
+  <li>
+    <strong>Désinstaller l'application</strong> — toutes les données locales
+    sont supprimées immédiatement et définitivement
+  </li>
+  <li>
+    <strong>Supprimer votre identifiant pseudonyme</strong> depuis l'app :
+    Paramètres → Sécurité → Supprimer mon compte
+  </li>
+  <li>
+    <strong>Demander la suppression par email</strong> à
+    <code>[VOTRE EMAIL DÉDIÉ]</code> — traitement sous 30 jours
+  </li>
+</ul>
+
+<h2>7. Mineurs</h2>
+<p>
+  Ghostr n'est pas destiné aux personnes de moins de 13 ans. Aucune donnée
+  d'enfant de moins de 13 ans n'est sciemment collectée.
+</p>
+
+<h2>8. Vos droits (RGPD)</h2>
+<p>
+  Conformément au RGPD, vous disposez des droits d'accès, de rectification,
+  d'effacement, de portabilité, et d'opposition. Vous pouvez aussi déposer
+  une réclamation auprès de la CNIL (cnil.fr). Pour exercer ces droits :
+  <code>[VOTRE EMAIL DÉDIÉ]</code>.
+</p>
+
+<h2>9. Modifications</h2>
+<p>
+  Cette politique peut être mise à jour. Toute modification importante sera
+  notifiée dans l'application avant son entrée en vigueur.
+</p>
+
+<h2>10. Contact</h2>
+<p>
+  <strong>Email :</strong> <code>[VOTRE EMAIL DÉDIÉ]</code><br>
+  <strong>Développeur :</strong> [VOTRE PRÉNOM ET NOM]
+</p>
+
+</section>
+
+<hr style="margin: 4em 0;">
+
+<section id="en">
+
+<h1>Privacy Policy — Ghostr</h1>
+<p class="meta">
+  <strong>Application:</strong> Ghostr — Encrypted Messenger<br>
+  <strong>Developer:</strong> [YOUR FIRST AND LAST NAME]<br>
+  <strong>Contact:</strong> [YOUR DEDICATED EMAIL]<br>
+  <strong>Last updated:</strong> April 30, 2026
+</p>
+
+<div class="highlight">
+  <strong>Summary.</strong> Ghostr is a messaging app designed around the
+  principle of data minimization. The developer has no access to your
+  conversations' content (end-to-end encrypted). No personal data is collected.
+  Ghostr does not sell, rent, or share any data with third parties.
+</div>
+
+<h2>1. Data Ghostr does NOT collect</h2>
+<ul>
+  <li>Your name, surname, email, or phone number</li>
+  <li>Your contact list</li>
+  <li>Your geographic location</li>
+  <li>Your conversation history (stored only on your device, encrypted)</li>
+  <li>Your messages or call metadata</li>
+  <li>Advertising or hardware identifiers</li>
+</ul>
+
+<h2>2. Minimal technical data</h2>
+<p>
+  Only a random pseudonymous device identifier, public cryptographic keys,
+  push notification tokens (Google FCM), and end-to-end encrypted message
+  payloads transit through our infrastructure. None can be linked to your
+  real identity.
+</p>
+
+<h2>3. End-to-end encryption</h2>
+<p>
+  All messages, voice calls, and files are protected by E2EE using
+  Triple Ratchet with post-quantum mixing (ML-KEM-768), PQXDH session
+  establishment, Sealed Sender, and OHTTP routing.
+</p>
+
+<h2>4. Local storage</h2>
+<p>
+  All your data is stored only on your device in an encrypted database
+  (Argon2id key derivation from your password).
+</p>
+
+<h2>5. Third-party services</h2>
+<ul>
+  <li>Google Firebase Cloud Messaging (push notifications)</li>
+  <li>Cloudflare (encrypted traffic relay)</li>
+  <li>Supabase (temporary encrypted message storage)</li>
+</ul>
+
+<h2>6. Data deletion</h2>
+<p>
+  Uninstall the app, use Settings → Security → Delete account, or email
+  <code>[YOUR DEDICATED EMAIL]</code>.
+</p>
+
+<h2>7. Contact</h2>
+<p>
+  <strong>Email:</strong> <code>[YOUR DEDICATED EMAIL]</code><br>
+  <strong>Developer:</strong> [YOUR FIRST AND LAST NAME]
+</p>
+
+</section>
+
+</body>
+</html>
